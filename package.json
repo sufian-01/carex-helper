@@ -1,0 +1,23 @@
+{
+  "name": "carex-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5170",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5170"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.6"
+  }
+}
