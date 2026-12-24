@@ -1,5 +1,7 @@
-import { Footer, Nav, Phone } from '../components';
+import { Footer, Nav } from '../components';
 import { CUSTOMER_APP, PROVIDER_APP } from '../config';
+import Radar3D from '../Radar3D';
+import Shots from '../Shots';
 import Simulation from '../Simulation';
 
 const SERVICES = [
@@ -43,11 +45,7 @@ export default function Home() {
             <div className="chips"><span>ID &amp; police-verified</span><span>OTP-secured start</span><span>Pay online or after service</span></div>
           </div>
           <div className="r">
-            <div className="radar" role="img" aria-label="Radar showing nearby providers being alerted">
-              <div className="c"><div className="ring" /><div className="ring" /><div className="ring" /><div className="me" />
-                <div className="dot" style={{ left: 70, top: -80 }} /><div className="dot" style={{ left: -90, top: 50 }} /><div className="dot" style={{ left: 40, top: 90 }} /></div>
-              <div className="card"><div className="av">AK</div><div><b>Aisha accepted your request</b><div className="small">4.9 rating · 6 yrs experience · 1.2 km away</div></div></div>
-            </div>
+            <Radar3D />
           </div>
         </section>
 
@@ -66,25 +64,25 @@ export default function Home() {
           <h2>See the apps</h2>
           <p className="sub">Install from your browser. No app store needed.</p>
           <h3 className="grp">Customer app</h3>
-          <div className="shots" tabIndex={0} aria-label="Customer app screens">
-            <Phone src="/screens/c-login.png" caption="Sign in with mobile or email" />
-            <Phone src="/screens/c-home.png" caption="Pick the care you need" />
-            <Phone src="/screens/c-providers.png" caption="Compare nearby providers" />
-            <Phone src="/screens/c-detail.png" caption="Reviews, experience and price" />
-            <Phone src="/screens/c-pay.png" caption="Pay online or after service" />
-            <Phone src="/screens/c-track.png" caption="Track live, start with OTP" />
-          </div>
+          <Shots label="Customer app screens" items={[
+              { src: '/screens/c-login.png', caption: 'Sign in with mobile or email' },
+              { src: '/screens/c-home.png', caption: 'Pick the care you need' },
+              { src: '/screens/c-providers.png', caption: 'Compare nearby providers' },
+              { src: '/screens/c-detail.png', caption: 'Reviews, experience and price' },
+              { src: '/screens/c-pay.png', caption: 'Pay online or after service' },
+              { src: '/screens/c-track.png', caption: 'Track live, start with OTP' }
+            ]} />
           <div className="row" style={{ margin: '4px 0 36px' }}><a className="btn p" href={CUSTOMER_APP}>Open customer app</a></div>
           <h3 className="grp">Provider app</h3>
-          <div className="shots" tabIndex={0} aria-label="Provider app screens">
-            <Phone src="/screens/p-login.png" caption="Sign in with mobile or email" />
-            <Phone src="/screens/p-onboard.png" caption="Create your profile" />
-            <Phone src="/screens/p-review.png" caption="Track your review status" />
-            <Phone src="/screens/p-home.png" caption="Go online when ready" />
-            <Phone src="/screens/p-offer.png" caption="Accept requests near you" />
-            <Phone src="/screens/p-job.png" caption="Start the job with OTP" />
-            <Phone src="/screens/p-earnings.png" caption="See earnings and payouts" />
-          </div>
+          <Shots label="Provider app screens" items={[
+              { src: '/screens/p-login.png', caption: 'Sign in with mobile or email' },
+              { src: '/screens/p-onboard.png', caption: 'Create your profile' },
+              { src: '/screens/p-review.png', caption: 'Track your review status' },
+              { src: '/screens/p-home.png', caption: 'Go online when ready' },
+              { src: '/screens/p-offer.png', caption: 'Accept requests near you' },
+              { src: '/screens/p-job.png', caption: 'Start the job with OTP' },
+              { src: '/screens/p-earnings.png', caption: 'See earnings and payouts' }
+            ]} />
           <div className="row" style={{ marginTop: 4 }}><a className="btn p" href={PROVIDER_APP}>Open provider app</a></div>
         </section></div>
 

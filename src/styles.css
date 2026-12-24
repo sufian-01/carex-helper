@@ -165,3 +165,63 @@ button.btn{background:transparent;color:var(--tx);font-family:inherit;cursor:poi
 button.btn.p{background:var(--pri);color:var(--bg)}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font:600 14px Inter,sans-serif;cursor:pointer}
 .chip.on{background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.5);color:var(--pri-h)}
+/* hero 3D radar */
+.r3d{position:relative;width:460px;max-width:100%;height:540px;perspective:1100px;margin:0 auto;overflow:clip}
+.world{position:absolute;inset:0;transform-style:preserve-3d;--tx:0deg;--ty:0deg;transform:rotateX(var(--tx)) rotateY(var(--ty));transition:transform .25s ease-out}
+.floor{position:absolute;left:50%;top:44%;width:380px;height:380px;margin:-190px 0 0 -190px;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-24deg)}
+.disc{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(14,165,233,.35);background:radial-gradient(circle,rgba(14,165,233,.16),rgba(14,165,233,.03) 62%,transparent 70%),repeating-conic-gradient(rgba(255,255,255,.05) 0 .5deg,transparent .5deg 30deg);box-shadow:0 0 60px rgba(14,165,233,.25),inset 0 0 40px rgba(14,165,233,.12)}
+.disc:before,.disc:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(14,165,233,.18);inset:20%}
+.disc:after{inset:38%}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 292deg,rgba(14,165,233,.5) 358deg,transparent 360deg);animation:spin 4.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.c{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.wave{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:1.5px solid var(--pri);opacity:0;animation:wave 3.6s ease-out infinite}
+.wave:nth-of-type(2){animation-delay:1.2s}.wave:nth-of-type(3){animation-delay:2.4s}
+@keyframes wave{from{transform:scale(.1);opacity:.9}to{transform:scale(1);opacity:0}}
+.me3{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.me3 .core{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 7px rgba(14,165,233,.25),0 0 30px var(--pri);animation:pulsec 2s ease-in-out infinite}
+@keyframes pulsec{50%{box-shadow:0 0 0 12px rgba(14,165,233,.12),0 0 44px var(--pri)}}
+.me3 .beam{position:absolute;left:-1px;top:-84px;width:2px;height:84px;background:linear-gradient(transparent,var(--pri));transform-origin:bottom;transform:rotateZ(24deg) rotateX(-62deg)}
+.pin3{position:absolute;width:0;height:0;transform-style:preserve-3d;animation:pinrise .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pinrise{from{transform:translateZ(-60px) scale(.2)}to{transform:none}}
+.pin3 .stem{position:absolute;left:-1px;top:-46px;width:2px;height:46px;background:linear-gradient(rgba(16,185,129,0),rgba(16,185,129,.9));transform-origin:bottom;transform:rotateZ(24deg) rotateX(-62deg)}
+.pin3 .head{position:absolute;left:-8px;top:-62px;width:16px;height:16px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgba(16,185,129,.25),0 0 16px var(--ok);transform:rotateZ(24deg) rotateX(-62deg);animation:bob 2.6s ease-in-out infinite}
+.pin3 .tag{position:absolute;left:12px;top:-74px;transform:rotateZ(24deg) rotateX(-62deg);font-size:11px;font-weight:600;white-space:nowrap;padding:2px 8px;border-radius:8px;background:rgba(6,11,20,.85);border:1px solid var(--bd2);color:var(--tx2)}
+@keyframes bob{50%{margin-top:-6px}}
+.pin3.hero .head{animation:bob 2.6s ease-in-out infinite,herohead 10s ease-in-out infinite}
+@keyframes herohead{0%,34%{background:var(--ok)}40%,100%{background:var(--pri);box-shadow:0 0 0 7px rgba(14,165,233,.3),0 0 22px var(--pri)}}
+/* route + rider: hero pin is at (112,-62): length 128, angle -29deg */
+.route{position:absolute;left:0;top:-1px;width:128px;height:2px;transform-origin:left center;transform:rotate(-29deg) scaleX(0);background:repeating-linear-gradient(90deg,var(--pri) 0 8px,transparent 8px 14px);animation:routedraw 10s ease-in-out infinite}
+@keyframes routedraw{0%,36%{transform:rotate(-29deg) scaleX(0);opacity:1}46%,88%{transform:rotate(-29deg) scaleX(1);opacity:1}96%,100%{transform:rotate(-29deg) scaleX(1);opacity:0}}
+.rider{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 14px var(--pri),0 0 0 4px rgba(14,165,233,.35);transform:rotate(-29deg) translateX(128px);opacity:0;animation:ride 10s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes ride{0%,44%{opacity:0;transform:rotate(-29deg) translateX(128px)}48%{opacity:1;transform:rotate(-29deg) translateX(128px)}84%{opacity:1;transform:rotate(-29deg) translateX(8px)}88%,100%{opacity:0;transform:rotate(-29deg) translateX(0)}}
+.fcard3{position:absolute;left:50%;bottom:44px;width:min(400px,92%);margin-left:calc(min(400px,92%) / -2);display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(16,30,52,.88);border:1px solid var(--bd2);backdrop-filter:blur(10px);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(14,165,233,.12);transform:translateZ(90px);animation:fbob 5s ease-in-out infinite}
+@keyframes fbob{50%{transform:translateZ(90px) translateY(-8px)}}
+.fcard3 .av{width:44px;height:44px;border-radius:50%;background:var(--s3);color:var(--pri-h);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.ftxt{position:relative;flex:1;min-height:42px}
+.ftxt>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.ftxt b{font-size:15px}
+.t1{animation:t1 10s infinite}.t2{animation:t2 10s infinite}
+@keyframes t1{0%,38%{opacity:1;transform:none}44%,94%{opacity:0;transform:translateY(-8px)}98%,100%{opacity:1;transform:none}}
+@keyframes t2{0%,40%{opacity:0;transform:translateY(8px)}48%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(8px)}}
+.chip3{position:absolute;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.3);color:var(--ok);backdrop-filter:blur(6px);animation:fbob2 6s ease-in-out infinite}
+.chip3.c1{left:6%;top:14%;transform:translateZ(60px)}
+.chip3.c2{right:9%;top:26%;transform:translateZ(110px);background:rgba(14,165,233,.14);border-color:rgba(14,165,233,.3);color:var(--pri-h);animation-delay:-3s}
+@keyframes fbob2{50%{translate:0 -10px}}
+@media (max-width:640px){.r3d{height:400px}.floor{width:280px;height:280px;margin:-140px 0 0 -140px}.c{transform:scale(.82)}}
+@media (prefers-reduced-motion:reduce){.sweep,.wave,.me3 .core,.pin3,.pin3 .head,.route,.rider,.fcard3,.t1,.t2,.chip3{animation:none!important}.t1{opacity:0}.t2{opacity:1}.route{transform:rotate(-29deg) scaleX(1)}.wave{opacity:.3;transform:scale(.7)}.world{transition:none}}
+/* auto-swipe screenshots */
+.shotwrap{position:relative;margin-bottom:8px}
+.shots2{display:flex;gap:22px;overflow-x:auto;padding:18px calc(50% - 130px) 8px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.shots2::-webkit-scrollbar{display:none}
+.phone2{flex:none;width:260px;margin:0;scroll-snap-align:center;opacity:.55;transform:scale(.88) perspective(900px) rotateY(0deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.phone2 img{width:100%;height:auto;display:block;border-radius:30px;border:1px solid var(--bd2);background:var(--s1);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.phone2.act{opacity:1;transform:scale(1);}
+.phone2.act img{border-color:rgba(14,165,233,.55);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 40px rgba(14,165,233,.22)}
+.phone2 figcaption{font-size:14px;color:var(--mt);margin-top:12px;text-align:center;transition:color .4s}
+.phone2.act figcaption{color:var(--tx);font-weight:600}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--s3);cursor:pointer;position:relative;transition:width .3s,background .3s}
+.dots button:before{content:"";position:absolute;inset:-17px -4px}
+.dots button.on{width:26px;border-radius:6px;background:var(--pri)}
+@media (prefers-reduced-motion:reduce){.phone2{transition:none}}
